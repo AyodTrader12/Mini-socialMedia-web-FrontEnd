@@ -16,4 +16,4 @@ export function timeAgo(iso: string): string {
     if (abs >= size) return rtf.format(Math.round(seconds / size), unit);
   }
   return "just now";
-}
+} 

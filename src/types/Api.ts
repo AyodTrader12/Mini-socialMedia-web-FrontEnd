@@ -42,7 +42,7 @@ export type Post = {
 export type PostsPage = {
   posts: Post[];
   nextCursor: string | null;
-};
+};                        
 export type AuthResponse = {
   user: User;
   token: string;

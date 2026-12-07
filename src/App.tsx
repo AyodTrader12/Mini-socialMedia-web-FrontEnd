@@ -6,6 +6,7 @@ import VerifyPage from "./AuthScreen/VerifyPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./error/NotFoundPage";
 import AppShell from "./components/AppShell"
+import PostPage from "./pages/postPage";
 export default function App() {
   return (
     <Routes>
@@ -17,6 +18,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
    <Route element={<AppShell />}>
     <Route path="/" element={<HomePage />} />
+    <Route path="/posts/:id" element={<PostPage />} />
   </Route>
         <Route path="/verify" element={<VerifyPage />} />
       </Route>
