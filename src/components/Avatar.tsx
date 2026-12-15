@@ -2,16 +2,19 @@
 
 const SIZES = { sm: "h-8 w-8 text-xs", md: "h-10 w-10 text-sm", lg: "h-20 w-20 text-2xl" };
 
+
+
 export function Avatar({
-  username,
+  username = "",
   src,
   size = "md",
 }: {
-  username: string;
+  username?: string;
   src?: string;
   size?: keyof typeof SIZES;
 }) {
-  const tone = TONES[username.charCodeAt(0) % TONES.length];
+  const tone = TONES[(username.charCodeAt(0) || 0) % TONES.length];
+  const initials = username.slice(0, 2) || "?";
 
   return src ? (
     <img src={src} alt="" className={`${SIZES[size]} shrink-0 rounded-full object-cover`} />
@@ -20,7 +23,7 @@ export function Avatar({
       aria-hidden
       className={`${SIZES[size]} ${tone} inline-flex shrink-0 items-center justify-center rounded-full font-semibold uppercase`}
     >
-      {username.slice(0, 2)}
+      {initials}
     </span>
   );
 }

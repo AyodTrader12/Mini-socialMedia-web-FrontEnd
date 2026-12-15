@@ -17,7 +17,7 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
    <Route element={<AppShell />}>
-    <Route path="/" element={<HomePage />} />
+    <Route path="/" element={<HomePage />} /> 
     <Route path="/posts/:id" element={<PostPage />} />
   </Route>
         <Route path="/verify" element={<VerifyPage />} />
@@ -27,3 +27,4 @@ export default function App() {
     </Routes>
   );
 }
+
