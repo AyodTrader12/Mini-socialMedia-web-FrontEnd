@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Home, LogOut, Moon, Sun, type LucideIcon } from "lucide-react";
+import { Home, LogOut, Moon,Bookmark, Sun, type LucideIcon } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
 import { useTheme } from "../theme/ThemeProvider";
 import { ThemeToggle } from "../theme/ThemeToggle";
@@ -8,7 +8,10 @@ import { Avatar } from "./Avatar";
 type NavItem = { to: string; label: string; icon: LucideIcon };
 
 // Add an entry here whenever a page is built: Saved (Day 13), Profile (Day 19), Settings, Admin
-const NAV_ITEMS: NavItem[] = [{ to: "/", label: "Home", icon: Home }];
+const NAV_ITEMS: NavItem[] = [
+  { to: "/", label: "Home", icon: Home },
+  { to: "/saved", label: "Saved", icon: Bookmark }
+];
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
