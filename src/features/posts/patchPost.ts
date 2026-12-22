@@ -22,3 +22,22 @@ export function patchPost(qc: QueryClient, postId: string, update: (post: Post) 
     });
   }
 }
+
+
+/** Removes a deleted post from every cached list, and drops its own caches. */
+export function removePost(qc: QueryClient, postId: string) {
+  for (const key of LIST_KEYS) {
+    qc.setQueriesData<InfiniteData<PostsPage, string | undefined>>({ queryKey: key }, (old) => {
+      if (!old) return old;
+      return {
+        ...old,
+        pages: old.pages.map((page) => ({
+          ...page,
+          posts: page.posts.filter((p) => p.id !== postId),
+        })),
+      };
+    });
+  }
+  qc.removeQueries({ queryKey: ["post", postId], exact: true });
+  qc.removeQueries({ queryKey: ["comments", postId] });
+}

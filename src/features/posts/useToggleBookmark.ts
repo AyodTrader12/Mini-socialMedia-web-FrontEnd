@@ -7,8 +7,8 @@ export function useToggleBookmark() {
 
   return useMutation({
     mutationFn: async ({ postId, bookmark }: { postId: string; bookmark: boolean }) => {
-      if (bookmark) await api.post(`/posts/${postId}/bookmark`);
-      else await api.delete(`/posts/${postId}/bookmark`);
+      if (bookmark) await api.post(`/posts/${postId}/add-bookmark`);
+      else await api.delete(`/posts/${postId}/delete-bookmark`);
     },
 
     onMutate: ({ postId, bookmark }) => {

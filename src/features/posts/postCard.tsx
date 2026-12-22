@@ -18,7 +18,7 @@ export function PostCard({ post, expanded = false }: { post: Post; expanded?: bo
           <p className="truncate text-sm font-semibold">{author.fullName || `@${author.username}`}</p>
           <p className="truncate text-xs text-muted-foreground">
             @{author.username} ·{" "}
-            <Link to={`/post/${post.id}`} className="hover:underline">
+            <Link to={`/posts/${post.id}`} className="hover:underline">
               {timeAgo(post.createdAt)}
             </Link>
             {post.editedAt && " · edited"}
@@ -33,7 +33,7 @@ export function PostCard({ post, expanded = false }: { post: Post; expanded?: bo
      <footer className="flex items-center gap-2 pt-1">
   <LikeButton post={post} />
   <Link
-    to={`/post/${post.id}`}
+    to={`/posts/${post.id}`}
     className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
   >
     <MessageCircle size={16} />

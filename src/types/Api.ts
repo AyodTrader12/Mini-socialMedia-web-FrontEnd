@@ -47,3 +47,16 @@ export type AuthResponse = {
   user: User;
   token: string;
 };
+
+export type Comment = {
+  id: string;
+  postId: string;
+  author: PostAuthor;
+  text: string;
+  createdAt: string;
+};
+
+export type CommentsPage = {
+  comments: Comment[];
+  nextCursor: string | null;
+};

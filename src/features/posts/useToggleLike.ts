@@ -10,8 +10,8 @@ export function useToggleLike() {
   return useMutation({
     mutationFn: async ({ postId, like }: { postId: string; like: boolean }) => {
       const res = like
-        ? await api.post<LikeResult>(`/posts/${postId}/like`)
-        : await api.delete<LikeResult>(`/posts/${postId}/like`);
+        ? await api.post<LikeResult>(`/like/${postId}/like-post`)
+        : await api.delete<LikeResult>(`/like/${postId}/delete-like`);
       return res.data;
     },
 

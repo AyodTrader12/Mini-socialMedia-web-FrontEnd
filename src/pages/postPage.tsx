@@ -7,6 +7,7 @@ import { ThemeToggle } from "../theme/ThemeToggle";
 import { PostCard } from "../features/posts/postCard";
 import { PostSkeleton } from "../features/posts/postSkeleton";
 import { primaryButton, secondaryButton } from "../components/ui";
+import {CommentSection} from "../features/comments/commentSection";
 import type { Post } from "../types/Api";
 
 export default function PostPage() {
@@ -62,6 +63,7 @@ export default function PostPage() {
         )}
 
         {query.data && <PostCard post={query.data} expanded />}
+        {query.data && <CommentSection post={query.data} />}
 
         {!loading && !user && query.data && (
           <div className="space-y-3 rounded-2xl border bg-secondary p-5 text-center text-secondary-foreground">
