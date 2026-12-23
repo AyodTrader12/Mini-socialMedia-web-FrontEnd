@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Home, LogOut, Moon,Bookmark, Sun, type LucideIcon } from "lucide-react";
+import { Home, LogOut, Moon,Bookmark, Sun, User as UserIcon,type LucideIcon, Settings } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
 import { useTheme } from "../theme/ThemeProvider";
 import { ThemeToggle } from "../theme/ThemeToggle";
@@ -8,11 +8,11 @@ import { Avatar } from "./Avatar";
 type NavItem = { to: string; label: string; icon: LucideIcon };
 
 // Add an entry here whenever a page is built: Saved (Day 13), Profile (Day 19), Settings, Admin
-const NAV_ITEMS: NavItem[] = [
+const BASE_NAV: NavItem[] = [
   { to: "/", label: "Home", icon: Home },
-  { to: "/saved", label: "Saved", icon: Bookmark }
+  { to: "/saved", label: "Saved", icon: Bookmark },
+  { to: "/settings", label: "Settings", icon: Settings },
 ];
-
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${
     isActive ? "bg-secondary text-secondary-foreground" : "hover:bg-muted"
@@ -22,6 +22,9 @@ export default function AppShell() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
+  const navItems: NavItem[] = user
+    ? [...BASE_NAV, { to: `/u/${user.username}`, label: "Profile", icon: UserIcon }]
+    : BASE_NAV;
   return (
     <div className="min-h-screen">
       {/* Sidebar: large screens only */}
@@ -31,7 +34,7 @@ export default function AppShell() {
         </Link>
 
         <nav className="flex-1 space-y-1">
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          {navItems.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end className={linkClass}>
               <Icon size={18} />
               {label}
@@ -80,7 +83,7 @@ export default function AppShell() {
 
       {/* Bottom nav: small screens only */}
       <nav className="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t bg-background py-2 lg:hidden">
-        {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+        {navItems.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}

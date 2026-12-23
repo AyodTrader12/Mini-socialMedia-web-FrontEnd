@@ -3,9 +3,10 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuth } from "../auth/AuthProvider";
+import { normalizeUser } from "../auth/normalizeUser";
 import { api, getErrorMessage } from "../lib/Api";
 import { verifySchema, type VerifyForm } from "../lib/Schema";
-import type { User } from "../types/Api";
+import type { AuthResponse } from "../types/Api";
 import { AuthLayout } from "../Layout/AuthLayout";
 import { Field } from "../components/Field";
 import { inputClass, primaryButton, secondaryButton } from "../components/ui";
@@ -38,8 +39,8 @@ export default function VerifyPage() {
     setError(null);
     setInfo(null);
     try {
-      const { data } = await api.post<{ user: User }>("/auth/verify-account", { otp });
-      setUser(data.user);
+      const { data } = await api.post<Pick<AuthResponse, "user">>("/auth/verify-account", { otp });
+      setUser(normalizeUser(data.user));
       navigate("/", { replace: true });
     } catch (err) {
       setError(getErrorMessage(err));

@@ -8,6 +8,9 @@ import NotFoundPage from "./error/NotFoundPage";
 import AppShell from "./components/AppShell"
 import PostPage from "./pages/postPage";
 import SavedPage from "./pages/savedPage";
+import ProfilePage from "./pages/profilePage";
+import ForgotPasswordPage from "./AuthScreen/ForgotPasssword";
+import SettingsPage from "./pages/settingsPage";
 export default function App() {
   return (
     <Routes>
@@ -21,8 +24,12 @@ export default function App() {
     <Route path="/" element={<HomePage />} /> 
     <Route path="/posts/:id" element={<PostPage />} />
     <Route path="/saved" element={<SavedPage />} />
+    <Route path="/u/:username" element={<ProfilePage />} />
+    <Route path="/settings" element={<SettingsPage />} />
   </Route>
         <Route path="/verify" element={<VerifyPage />} />
+        {/* Outside both guards */}
+<Route path="/forgot-password" element={<ForgotPasswordPage />} />
       </Route>
 {/* <Route path="/post/:id" element={<PostPage />} /> */}
       <Route path="*" element={<NotFoundPage />} />

@@ -9,7 +9,7 @@ export function useUpdatePost() {
 
   return useMutation({
     mutationFn: async ({ postId, caption }: { postId: string; caption: string }) => {
-      const { data } = await api.patch<{ post: Post }>(`/posts/${postId}`, { caption });
+      const { data } = await api.patch<{ post: Post }>(`/posts/edit-post/${postId}`, { caption });
       return data.post;
     },
     // The server returns the full updated post (with editedAt), so replace every cached copy
@@ -22,7 +22,7 @@ export function useDeletePost() {
 
   return useMutation({
     mutationFn: async (postId: string) => {
-      await api.delete(`/posts/${postId}`);
+      await api.delete(`/posts/delete-post/${postId}`);
     },
     onSuccess: (_data, postId) => removePost(qc, postId),
     onError: (err, postId) => {

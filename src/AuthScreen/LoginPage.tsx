@@ -42,7 +42,11 @@ export default function LoginPage() {
         <Field label="Password" error={errors.password?.message}>
           <input type="password" autoComplete="current-password" className={inputClass} {...register("password")} />
         </Field>
-
+<div className="text-right">
+  <Link to="/forgot-password" className="text-sm text-muted-foreground underline">
+    Forgot password?
+  </Link>
+</div>
         {serverError && (
           <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
             {serverError}

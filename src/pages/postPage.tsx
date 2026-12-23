@@ -9,10 +9,11 @@ import { PostSkeleton } from "../features/posts/postSkeleton";
 import { primaryButton, secondaryButton } from "../components/ui";
 import {CommentSection} from "../features/comments/commentSection";
 import type { Post } from "../types/Api";
-
+import {useNavigate} from "react-router-dom"
 export default function PostPage() {
   const { id } = useParams();
   const { user, loading } = useAuth();
+  const navigate = useNavigate();
 
   const query = useQuery({
     queryKey: ["post", id],
@@ -62,7 +63,9 @@ export default function PostPage() {
           </div>
         )}
 
-        {query.data && <PostCard post={query.data} expanded />}
+        {query.data && (
+  <PostCard post={query.data} expanded onDeleted={() => navigate("/", { replace: true })} />
+)}
         {query.data && <CommentSection post={query.data} />}
 
         {!loading && !user && query.data && (

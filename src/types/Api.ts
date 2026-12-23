@@ -8,8 +8,9 @@ export type User = {
   isVerified: boolean;
   role: "user" | "admin";
   createdAt: string;
-  loginWithGoogle: (idToken: string) => Promise<User>;
 };
+
+export type ApiUser = Omit<User, "username"> & { userName: string };
 
 export type PostAuthor = {
   id: string;
@@ -44,7 +45,7 @@ export type PostsPage = {
   nextCursor: string | null;
 };                        
 export type AuthResponse = {
-  user: User;
+  user: ApiUser;
   token: string;
 };
 
@@ -60,3 +61,14 @@ export type CommentsPage = {
   comments: Comment[];
   nextCursor: string | null;
 };
+
+export type PublicProfile = {
+  id: string;
+  username: string;
+  fullName?: string;
+  bio?: string;
+  avatar?: string;
+  createdAt: string;
+};
+
+export type ApiPublicProfile = Omit<PublicProfile, "username"> & { userName: string };

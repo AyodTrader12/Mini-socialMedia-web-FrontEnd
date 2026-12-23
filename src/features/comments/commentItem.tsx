@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { Avatar } from "../../components/Avatar";
-import { timeAgo } from "../../lib/time";
+// import { timeAgo } from "../../lib/time";
 import type { Comment } from "../../types/Api";
-
+import { Link } from "react-router-dom";
 type Props = {
   comment: Comment;
   canDelete: boolean;
@@ -17,14 +17,17 @@ export function CommentItem({ comment, canDelete, deleting, onDelete }: Props) {
 
   return (
     <li className="flex gap-3">
-      <Avatar username={author.username} src={author.avatar} size="sm" />
+      <Link to={`/u/${author.username}`} aria-label={`${author.username}'s profile`}>
+  <Avatar username={author.username} src={author.avatar} size="sm" />
+</Link>
 
       <div className="min-w-0 flex-1">
         <p className="text-sm">
-          <span className="font-semibold">{author.fullName || `@${author.username}`}</span>{" "}
-          <span className="text-xs text-muted-foreground">
-            @{author.username} · {timeAgo(comment.createdAt)}
-          </span>
+          <span className="font-semibold">
+  <Link to={`/u/${author.username}`} className="hover:underline">
+    {author.fullName || `@${author.username}`}
+  </Link>
+</span>{" "}
         </p>
         <p className="whitespace-pre-wrap break-words text-sm">{comment.text}</p>
       </div>

@@ -36,6 +36,9 @@ export function useCreatePost() {
         return { ...old, pages: [{ ...first, posts: [post, ...first.posts] }, ...rest] };
       });
       queryClient.setQueryData(["post", post.id], post);
+      queryClient.invalidateQueries({ queryKey: ["userPosts"], refetchType: "none" });
     },
+    // Profile lists: mark stale so they reload the next time they're opened
+
   });
 }

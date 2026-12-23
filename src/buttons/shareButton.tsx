@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
-import { sharePost } from "../../lib/share";
+import { sharePost } from "../lib/share";
 
 export function ShareButton({ postId, caption }: { postId: string; caption: string }) {
   const [label, setLabel] = useState<string | null>(null);

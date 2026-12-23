@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { useQueryClient } from "@tanstack/react-query";
 import { api, tokenStore } from "../lib/Api";
 import type { AuthResponse, User } from "../types/Api";
+import { normalizeUser } from "./normalizeUser";
 
 type AuthContextValue = {
   user: User | null;
@@ -33,9 +34,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     let cancelled = false;
     api
-      .get<{ user: User }>("/auth/me")
+      .get<{ user: AuthResponse["user"] }>("/auth/me")
       .then((res) => {
-        if (!cancelled) setUser(res.data.user);
+        if (!cancelled) setUser(normalizeUser(res.data.user));
       })
       .catch(() => {
         // A 401 is handled by the interceptor. Network errors leave us logged out for now.
@@ -58,22 +59,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (email: string, password: string) => {
     const { data } = await api.post<AuthResponse>("/auth/login", { email, password });
     tokenStore.set(data.token);
-    setUser(data.user);
-    return data.user;
+    const user = normalizeUser(data.user);
+    setUser(user);
+    return user;
   }, []);
 
   const register = useCallback(async (username: string, email: string, password: string) => {
     const { data } = await api.post<AuthResponse>("/auth/register", { username, email, password });
     tokenStore.set(data.token);
-    setUser(data.user);
-    return data.user;
+    const user = normalizeUser(data.user);
+    setUser(user);
+    return user;
   }, []);
 
   const loginWithGoogle = useCallback(async (idToken: string) => {
   const { data } = await api.post<AuthResponse>("/auth/google", { idToken });
   tokenStore.set(data.token);
-  setUser(data.user);
-  return data.user;
+  const user = normalizeUser(data.user);
+  setUser(user);
+  return user;
 }, []);
 
   return (
