@@ -1,9 +1,10 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Home, LogOut, Moon,Bookmark, Sun, User as UserIcon,type LucideIcon, Settings } from "lucide-react";
+import { Home, LogOut, Moon,Bookmark, Sun, User as UserIcon,type LucideIcon, Settings,ShieldCheck } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
 import { useTheme } from "../theme/ThemeProvider";
 import { ThemeToggle } from "../theme/ThemeToggle";
 import { Avatar } from "./Avatar";
+import { useLocation } from "react-router-dom";
 
 type NavItem = { to: string; label: string; icon: LucideIcon };
 
@@ -21,10 +22,13 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 export default function AppShell() {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
-
-  const navItems: NavItem[] = user
-    ? [...BASE_NAV, { to: `/u/${user.username}`, label: "Profile", icon: UserIcon }]
-    : BASE_NAV;
+  const {pathname}  = useLocation()
+  
+  const navItems: NavItem[] = [
+  ...BASE_NAV,
+  ...(user ? [{ to: `/u/${user.username}`, label: "Profile", icon: UserIcon }] : []),
+  ...(user?.role === "admin" ? [{ to: "/admin", label: "Admin", icon: ShieldCheck }] : []),
+];
   return (
     <div className="min-h-screen">
       {/* Sidebar: large screens only */}
@@ -76,7 +80,7 @@ export default function AppShell() {
           </div>
         )}
 
-        <main className="mx-auto max-w-xl px-4 py-6 pb-24 lg:pb-6">
+     <main className={`mx-auto px-4 py-6 pb-24 lg:pb-6 ${pathname.startsWith("/admin") ? "max-w-4xl" : "max-w-xl"}`}>
           <Outlet />
         </main>
       </div>

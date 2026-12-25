@@ -21,3 +21,9 @@ export function GuestRoute() {
   return <Outlet />;
 }
 
+/** Admin pages. Everyone else is sent home. Must sit inside ProtectedRoute. */
+export function AdminRoute() {
+  const { user } = useAuth();
+  if (user?.role !== "admin") return <Navigate to="/" replace />;
+  return <Outlet />;
+}

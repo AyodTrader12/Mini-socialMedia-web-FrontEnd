@@ -7,6 +7,7 @@ import { getErrorMessage } from "../lib/Api";
 import { loginSchema, type LoginForm } from "../lib/Schema";
 import { AuthLayout } from "../Layout/AuthLayout";
 import { Field } from "../components/Field";
+import { PasswordInput } from "../components/PasswordInput";
 import { inputClass, primaryButton } from "../components/ui";
 
 export default function LoginPage() {
@@ -40,7 +41,7 @@ export default function LoginPage() {
         </Field>
 
         <Field label="Password" error={errors.password?.message}>
-          <input type="password" autoComplete="current-password" className={inputClass} {...register("password")} />
+          <PasswordInput autoComplete="current-password" className={inputClass} {...register("password")} />
         </Field>
 <div className="text-right">
   <Link to="/forgot-password" className="text-sm text-muted-foreground underline">

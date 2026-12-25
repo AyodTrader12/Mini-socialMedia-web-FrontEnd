@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuth } from "../auth/AuthProvider";
 import { AuthLayout } from "../Layout/AuthLayout";
 import { Field } from "../components/Field";
+import { PasswordInput } from "../components/PasswordInput";
 import { inputClass, primaryButton } from "../components/ui";
 import { api, getErrorMessage } from "../lib/Api";
 import { forgotSchema, resetSchema, type ForgotForm, type ResetForm } from "../lib/Schema";
@@ -77,7 +78,7 @@ function ResetStep({ email, onDone, onBack }: { email: string; onDone: () => voi
       </Field>
 
       <Field label="New password" error={errors.newPassword?.message}>
-        <input type="password" autoComplete="new-password" className={inputClass} {...register("newPassword")} />
+         <PasswordInput autoComplete="new-password" className={inputClass} {...register("newPassword")} />
       </Field>
 
       {error && (

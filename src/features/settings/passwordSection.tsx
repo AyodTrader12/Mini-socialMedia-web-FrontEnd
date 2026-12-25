@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field } from "../../components/Field";
+import { PasswordInput } from "../../components/PasswordInput";
 import { inputClass, primaryButton } from "../../components/ui";
 import { api, getErrorMessage } from "../../lib/Api";
 import { changePasswordSchema, type ChangePasswordForm } from "../../lib/Schema";
@@ -38,15 +39,15 @@ export function PasswordSection() {
     <Section title="Password" description="Use at least 8 characters.">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <Field label="Current password" error={errors.currentPassword?.message}>
-          <input type="password" autoComplete="current-password" className={inputClass} {...register("currentPassword")} />
+          <PasswordInput autoComplete="current-password" className={inputClass} {...register("currentPassword")} />
         </Field>
 
         <Field label="New password" error={errors.newPassword?.message}>
-          <input type="password" autoComplete="new-password" className={inputClass} {...register("newPassword")} />
+          <PasswordInput autoComplete="new-password" className={inputClass} {...register("newPassword")} />
         </Field>
 
         <Field label="Confirm new password" error={errors.confirm?.message}>
-          <input type="password" autoComplete="new-password" className={inputClass} {...register("confirm")} />
+          <PasswordInput autoComplete="new-password" className={inputClass} {...register("confirm")} />
         </Field>
 
         {serverError && (

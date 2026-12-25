@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import { GuestRoute, ProtectedRoute } from "./auth/RouteGuards";
+import { GuestRoute, ProtectedRoute,AdminRoute } from "./auth/RouteGuards";
 import LoginPage from "./AuthScreen/LoginPage";
 import RegisterPage from "./AuthScreen/RegisterPage";
 import VerifyPage from "./AuthScreen/VerifyPage";
@@ -11,6 +11,7 @@ import SavedPage from "./pages/savedPage";
 import ProfilePage from "./pages/profilePage";
 import ForgotPasswordPage from "./AuthScreen/ForgotPasssword";
 import SettingsPage from "./pages/settingsPage";
+import AdminPage from "./pages/adminPage";
 export default function App() {
   return (
     <Routes>
@@ -28,9 +29,11 @@ export default function App() {
     <Route path="/settings" element={<SettingsPage />} />
   </Route>
         <Route path="/verify" element={<VerifyPage />} />
-        {/* Outside both guards */}
-<Route path="/forgot-password" element={<ForgotPasswordPage />} />
       </Route>
+  <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route element={<AdminRoute />}>
+  <Route path="/admin" element={<AdminPage />} />
+</Route>
 {/* <Route path="/post/:id" element={<PostPage />} /> */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

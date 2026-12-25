@@ -7,6 +7,7 @@ import { getErrorMessage } from "../lib/Api";
 import { registerSchema, type RegisterForm } from "../lib/Schema";
 import { AuthLayout } from "../Layout/AuthLayout";
 import { Field } from "../components/Field";
+import { PasswordInput } from "../components/PasswordInput";
 import { inputClass, primaryButton } from "../components/ui";
 
 export default function RegisterPage() {
@@ -43,7 +44,7 @@ export default function RegisterPage() {
         </Field>
 
         <Field label="Password" error={errors.password?.message}>
-          <input type="password" autoComplete="new-password" className={inputClass} {...register("password")} />
+          <PasswordInput autoComplete="new-password" className={inputClass} {...register("password")} />
         </Field>
 
         {serverError && (

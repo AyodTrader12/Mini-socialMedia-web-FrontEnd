@@ -70,5 +70,26 @@ export type PublicProfile = {
   avatar?: string;
   createdAt: string;
 };
+export type AdminUser = User & {
+  isSuspended: boolean;
+  providers: string[];
+  updatedAt: string;
+};
 
+export type AdminStats = {
+  total: number;
+  verified: number;
+  unverified: number;
+  suspended: number;
+  admins: number;
+  newThisWeek: number;
+};
+
+export type AdminUsersPage = {
+  users: AdminUser[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+};
 export type ApiPublicProfile = Omit<PublicProfile, "username"> & { userName: string };
